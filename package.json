@@ -1,0 +1,26 @@
+{
+  "name": "react-micro-frontend-example",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "host",
+      "remote"
+    ]
+  },
+  "scripts": {
+    "start": "npm run start:host & npm run start:remote",
+    "start:host": "cd ./host && npm start",
+    "start:remote": "cd ./remote && npm start",
+    "start:all": "yarn workspaces run start",
+    "cleanup": "yarn workspaces run cleanup",
+    "lint": "eslint 'host/src/**/*.{js,jsx}' 'remote/src/**/*.{js,jsx}'",
+    "format": "prettier --write '**/*.{js,jsx,json,md}'"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-import": "^2.29.1",
+    "prettier": "^3.2.5"
+  }
+}
